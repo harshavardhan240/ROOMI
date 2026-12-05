@@ -1,0 +1,30 @@
+{
+  "name": "roomi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roomi — student housing platform for India. Monorepo for web, mobile and shared packages.",
+  "type": "module",
+  "workspaces": [
+    "web",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "start": "npm run start --workspace=web",
+    "lint": "npm run lint --workspace=web",
+    "typecheck": "npm run typecheck --workspace=web && npm run typecheck --workspace=shared",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --radius-card: 1.5rem;
+}
+
+/*
+ * Colour tokens live here and nowhere else. Part 3 expands this into the full
+ * light/dark design system after docs/DESIGN.md is written.
+ */
+:root {
+  color-scheme: dark;
+
+  --background: #0b0f0d;
+  --surface: #121814;
+  --surface-raised: #18211b;
+  --border: #2a352d;
+  --foreground: #f3f0e7;
+  --muted: #a0ab9f;
+  --accent: #e9b44c;
+  --accent-foreground: #1b1509;
+  --success: #79c58f;
+  --warning: #e2a44c;
+  --danger: #e27668;
+  --ring: #f0c66e;
+  --glow: rgb(233 180 76 / 16%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --background: #f8f6ef;
+    --surface: #ffffff;
+    --surface-raised: #f1ede2;
+    --border: #ded8c9;
+    --foreground: #1a1f1b;
+    --muted: #5b675e;
+    --accent: #9a6208;
+    --accent-foreground: #fff9ed;
+    --success: #2f7d4a;
+    --warning: #8a5a08;
+    --danger: #b33a2c;
+    --ring: #8a5604;
+    --glow: rgb(154 98 8 / 12%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

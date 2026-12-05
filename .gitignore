@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment files — never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Framework and tooling
+.vercel/
+.turbo/
+.supabase/
+.eslintcache
+
+# Tests
+playwright-report/
+test-results/
+blob-report/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets and certificates
+*.pem
+*.key
+!.env.example
+
+# Expo (added when the mobile app is scaffolded)
+.expo/
+*.jks
+*.p8
+*.p12
+*.mobileprovision
