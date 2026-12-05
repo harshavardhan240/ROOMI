@@ -6,7 +6,7 @@ The product is built so colleges and cities are **data**, not code. Adding a cam
 
 ## Status
 
-This repository is in active build. **Part 1 — project setup and tooling — is complete.** The landing page is a placeholder; listings, auth, chat and payments arrive in later parts.
+This repository is in active build. **Parts 1 and 2 — project setup and the secure database — are complete.** The landing page is a placeholder; listings, auth, chat and payments arrive in later parts.
 
 ## Repository layout
 
@@ -21,17 +21,17 @@ This repository is in active build. **Part 1 — project setup and tooling — i
 
 ## Stack
 
-| Area          | Choice                                                          |
-| ------------- | --------------------------------------------------------------- |
+| Area          | Choice                                                                          |
+| ------------- | ------------------------------------------------------------------------------- |
 | Web           | Next.js 16.5 (App Router, `src/proxy.ts`), React 19, TypeScript, Tailwind CSS 4 |
-| Backend       | Supabase (Postgres, Auth, Storage, Realtime)                    |
-| Validation    | Zod, shared between client and server                           |
-| Mobile        | React Native + Expo (Part 14)                                   |
-| Maps          | Google Maps JS API behind a provider interface                  |
-| Payments      | Razorpay (featured listings only)                               |
-| Email         | Resend                                                          |
-| Monitoring    | Sentry + Vercel Analytics                                       |
-| Rate limiting | Upstash Redis                                                   |
+| Backend       | Supabase (Postgres, Auth, Storage, Realtime)                                    |
+| Validation    | Zod, shared between client and server                                           |
+| Mobile        | React Native + Expo (Part 14)                                                   |
+| Maps          | Google Maps JS API behind a provider interface                                  |
+| Payments      | Razorpay (featured listings only)                                               |
+| Email         | Resend                                                                          |
+| Monitoring    | Sentry + Vercel Analytics                                                       |
+| Rate limiting | Upstash Redis                                                                   |
 
 ## Requirements
 
@@ -81,6 +81,7 @@ Run from the repository root:
 | `npm run lint`         | ESLint with zero warnings allowed       |
 | `npm run typecheck`    | Strict TypeScript across web and shared |
 | `npm test`             | Vitest unit tests                       |
+| `npm run test:rls`     | RLS integration suite (live staging)    |
 | `npm run format`       | Prettier write                          |
 | `npm run format:check` | Prettier check (CI-friendly)            |
 

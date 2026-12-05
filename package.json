@@ -16,6 +16,7 @@
     "typecheck": "npm run typecheck --workspace=web && npm run typecheck --workspace=shared",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:rls": "vitest run --config vitest.rls.config.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

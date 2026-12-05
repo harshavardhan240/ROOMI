@@ -19,10 +19,12 @@ export const siteConfig = {
     city: 'Chennai',
     state: 'Tamil Nadu',
     country: 'India',
-    // Source: SRM Ramapuram place pin (Google Maps, 13.0337763, 80.18).
-    // Confirmed again when the colleges row is seeded in Part 2.
-    latitude: 13.0337763,
-    longitude: 80.18,
+    // Campus centre, cross-checked against OpenStreetMap (SRM Easwari
+    // 13.0337792, 80.1800580; SRM BMS Block Road 13.0328065, 80.1786031)
+    // and the Google Maps pin for SRM Ramapuram. Keep in sync with the
+    // colleges seed migration.
+    latitude: 13.0337,
+    longitude: 80.1794,
   },
   featureFlags: {
     maps: true,

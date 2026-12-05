@@ -13,6 +13,7 @@
 5. Authentication:
    - Email confirmation **on**.
    - Password policy: minimum 8 characters, require letters and numbers (matches the shared schema).
+   - Enable **Prevent use of leaked passwords** (Pro plan and above). This clears the `auth_leaked_password_protection` advisor warning.
    - Site URL: `https://roomi.app`
    - Redirect allowlist: `https://roomi.app/auth/callback` and `https://www.roomi.app/auth/callback` only.
    - Google OAuth client limited to the production domain.
