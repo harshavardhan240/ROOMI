@@ -1,4 +1,5 @@
 import type { ISODateString, UUID } from './common'
+import type { Gender } from './listing'
 
 export interface College {
   id: UUID
@@ -138,6 +139,62 @@ export interface MoveInConfirmation {
   status: MoveInStatus
   created_at: ISODateString
 }
+
+export interface SavedSearch {
+  id: UUID
+  user_id: UUID
+  name: string
+  area: string | null
+  min_rent: number | null
+  max_rent: number | null
+  gender: Gender | null
+  amenities: string[]
+  is_active: boolean
+  created_at: ISODateString
+  updated_at: ISODateString
+}
+
+export type EnquiryStatus = 'new' | 'contacted' | 'visited' | 'filled' | 'not_interested'
+export type EnquirySource = 'call' | 'whatsapp' | 'message'
+
+export interface Enquiry {
+  id: UUID
+  listing_id: UUID
+  student_id: UUID
+  owner_id: UUID
+  source: EnquirySource
+  status: EnquiryStatus
+  student_first_name: string
+  student_year: string | null
+  created_at: ISODateString
+  updated_at: ISODateString
+}
+
+export type InquiryStatus = 'new' | 'contacted' | 'closed'
+
+export interface Inquiry {
+  id: UUID
+  listing_id: UUID
+  tenant_id: UUID
+  message: string
+  status: InquiryStatus
+  created_at: ISODateString
+  updated_at: ISODateString
+}
+
+export type SupportTopic = 'listing' | 'verification' | 'payments' | 'other'
+
+export interface SupportRequest {
+  id: UUID
+  user_id: UUID
+  listing_id: UUID | null
+  topic: SupportTopic
+  message: string
+  status: 'open' | 'resolved'
+  created_at: ISODateString
+}
+
+export type VerificationStatus = 'not_submitted' | 'pending' | 'verified' | 'rejected'
 
 export interface AdminAuditLog {
   id: UUID

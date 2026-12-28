@@ -9,6 +9,8 @@ export type AmenityKey =
 
 export type OccupancyOption = 'Single' | 'Double' | 'Triple' | 'Quad'
 
+export type PromotionPlanType = 'featured_30' | 'featured_90'
+
 export type ListingSort = 'newest' | 'price_asc' | 'price_desc' | 'distance' | 'rating' | 'featured'
 
 /**
@@ -41,6 +43,10 @@ export interface Listing {
   cctv: boolean
   power_backup: boolean
   house_rules: string | null
+  total_beds: number
+  vacant_beds: number
+  filled_via_platform: boolean
+  surroundings: string[]
   status: ListingStatus
   rejection_reason: string | null
   is_available: boolean

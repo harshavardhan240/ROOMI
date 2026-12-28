@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roomi — design directions</title>
+    <meta
+      name="description"
+      content="Three visual directions for Roomi, a student housing platform for SRM Ramapuram, Chennai."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arch" viewBox="0 0 32 32">
+        <path
+          d="M6 27V14a10 10 0 0 1 20 0v13"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <circle cx="16" cy="21" r="2.4" fill="currentColor" />
+      </symbol>
+      <symbol
+        id="i-search"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.6-3.6" />
+      </symbol>
+      <symbol
+        id="i-bell"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+        <path d="M10 21h4" />
+      </symbol>
+      <symbol
+        id="i-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol
+        id="i-check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m5 12.5 4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"
+        />
+      </symbol>
+      <symbol
+        id="i-pin"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+    </svg>
+
+    <header class="preview-bar">
+      <div class="preview-inner">
+        <div class="preview-title"><span>Preview</span> Roomi design directions</div>
+        <div class="preview-tabs" role="tablist" aria-label="Design directions">
+          <button
+            id="tab-a"
+            role="tab"
+            aria-controls="dir-a"
+            aria-selected="true"
+            data-dir="a"
+          >
+            A · Amber Ink
+          </button>
+          <button
+            id="tab-b"
+            role="tab"
+            aria-controls="dir-b"
+            aria-selected="false"
+            tabindex="-1"
+            data-dir="b"
+          >
+            B · Signal Lime
+          </button>
+          <button
+            id="tab-c"
+            role="tab"
+            aria-controls="dir-c"
+            aria-selected="false"
+            tabindex="-1"
+            data-dir="c"
+          >
+            C · Terracotta
+          </button>
+        </div>
+        <p class="preview-blurb" id="dir-blurb">
+          Warm and trustworthy. The safest all-round option.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section id="dir-a" role="tabpanel" aria-labelledby="tab-a">
+        <div class="mock mock-a">
+          <div class="wrap">
+            <header class="nav">
+              <a class="brand" href="#" aria-label="Roomi home">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-arch" /></svg>
+                roomi
+              </a>
+              <nav class="nav-links" aria-label="Main">
+                <a href="#">Explore</a>
+                <a href="#">Roommates</a>
+                <a href="#">For owners</a>
+              </nav>
+              <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                </button>
+                <button class="icon-btn" aria-label="Notifications">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell" /></svg>
+                </button>
+                <span class="avatar" aria-label="Profile">AR</span>
+              </div>
+            </header>
+
+            <section class="hero-a">
+              <div>
+                <p class="eyebrow-a">SRM Ramapuram · Chennai</p>
+                <h1>Find a <span>room</span> before your semester starts.</h1>
+                <p class="lede-a">
+                  Verified PGs, rooms and flats within walking distance of campus.
+                  Real photos, clear prices, direct owner contact.
+                </p>
+
+                <div class="search-a" role="search">
+                  <div class="search-field">
+                    <label for="a-area">Where</label>
+                    <select id="a-area">
+                      <option>Near SRM Ramapuram</option>
+                      <option>Porur</option>
+                      <option>Mugalivakkam</option>
+                      <option>Valasaravakkam</option>
+                    </select>
+                  </div>
+                  <div class="search-field">
+                    <label for="a-budget">Budget</label>
+                    <select id="a-budget">
+                      <option>Under ₹10,000</option>
+                      <option>₹10,000 – ₹15,000</option>
+                      <option>₹15,000 +</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                    Search
+                  </button>
+                </div>
+
+                <div class="hero-stats">
+                  <div><strong>120+</strong><span>Verified homes</span></div>
+                  <div><strong>6</strong><span>Neighbourhoods</span></div>
+                  <div><strong>₹0</strong><span>Broker fee</span></div>
+                </div>
+              </div>
+
+              <div class="hero-visual">
+                <div class="hero-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=80"
+                    alt="Sunlit living room with a sofa and warm wooden furniture"
+                  />
+                </div>
+                <div class="floating-card">
+                  <div class="row">
+                    <span class="price">₹8,500 <span>/ mo</span></span>
+                    <span class="chip chip-accent">0.1 km</span>
+                  </div>
+                  <p>Single room · Ramapuram</p>
+                  <span class="chip">
+                    <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><use href="#i-check" /></svg>
+                    Verified owner
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-a" aria-labelledby="a-listings">
+              <div class="section-head">
+                <div>
+                  <h2 id="a-listings">Homes near campus</h2>
+                  <p>Hand-checked this week · 12 available</p>
+                </div>
+                <a class="link-arrow" href="#">
+                  See all listings
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+
+              <div class="cards-a">
+                <article class="card card-a featured">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80"
+                      alt="Bright bedroom with a neatly made bed and a large window"
+                     
+                    />
+                    <div class="badges">
+                      <span class="badge">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" /></svg>
+                        Verified
+                      </span>
+                      <span class="badge">Girls</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="card-top">
+                      <div>
+                        <h3>Sunlit single room near SRM gate</h3>
+                        <p class="meta">Ramapuram · 0.1 km to campus</p>
+                      </div>
+                      <div class="price-a">₹8,500 <span>/ mo</span></div>
+                    </div>
+                    <div class="card-chips">
+                      <span class="chip">Wi-Fi</span>
+                      <span class="chip">Food</span>
+                      <span class="chip">CCTV</span>
+                      <span class="chip">Attached bath</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card card-a">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"
+                      alt="Cosy living room with a sofa, plants and a reading lamp"
+                     
+                    />
+                    <div class="badges">
+                      <span class="badge">Mixed</span>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="card-top">
+                      <div>
+                        <h3>Quiet room in a shared house</h3>
+                        <p class="meta">Ramapuram · 0.2 km to campus</p>
+                      </div>
+                      <div class="price-a">₹12,000 <span>/ mo</span></div>
+                    </div>
+                    <div class="card-chips">
+                      <span class="chip">Wi-Fi</span>
+                      <span class="chip">Parking</span>
+                      <span class="chip">Power backup</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="foundation" aria-label="Design foundation">
+              <div>
+                <h2>The quiet system</h2>
+                <p>
+                  Amber on ink. Warm without being loud, with one accent reserved
+                  for action and verification.
+                </p>
+                <div class="swatches">
+                  <div class="swatch" style="background: #0b0d10"><span>BG</span></div>
+                  <div class="swatch" style="background: #14181e"><span>SURF</span></div>
+                  <div class="swatch" style="background: #f5a524"><span>ACCENT</span></div>
+                  <div class="swatch" style="background: #f4efe6"><span>TEXT</span></div>
+                  <div class="swatch" style="background: #a4acb8"><span>MUTED</span></div>
+                </div>
+                <p class="type-sample">Make room for better days.</p>
+                <p class="type-meta">SPACE GROTESK / INTER · 8PX GRID · 12–20PX RADII</p>
+              </div>
+
+              <div class="foundation-grid">
+                <div class="foundation-block">
+                  <h3>Actions</h3>
+                  <div class="controls">
+                    <button class="btn btn-primary" type="button">
+                      Search homes
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </button>
+                    <button class="btn btn-secondary" type="button">How it works</button>
+                  </div>
+                  <div class="controls" style="margin-top: 14px">
+                    <span class="chip chip-accent">Verified</span>
+                    <span class="chip">Girls</span>
+                    <span class="chip">Wi-Fi</span>
+                    <span class="chip">Food</span>
+                  </div>
+                </div>
+
+                <div class="foundation-block">
+                  <h3>Input &amp; rating</h3>
+                  <div class="field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                    <span>Area or landmark</span>
+                  </div>
+                  <div class="controls" style="margin-top: 12px">
+                    <span style="display: flex; gap: 2px; color: var(--accent)">
+                      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-star" /></svg>
+                      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-star" /></svg>
+                      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-star" /></svg>
+                      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-star" /></svg>
+                      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><use href="#i-star" /></svg>
+                    </span>
+                    <span style="font-size: 11px; color: var(--muted)">4.8 · 32 reviews</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="footer">
+              <p>roomi · Built for SRM Ramapuram, Chennai</p>
+              <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section id="dir-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+        <div class="mock mock-b">
+          <div class="wrap">
+            <header class="nav">
+              <a class="brand" href="#" aria-label="Roomi home">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-arch" /></svg>
+                roomi
+              </a>
+              <nav class="nav-links" aria-label="Main">
+                <a href="#">Explore</a>
+                <a href="#">Roommates</a>
+                <a href="#">For owners</a>
+              </nav>
+              <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                </button>
+                <button class="icon-btn" aria-label="Notifications">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell" /></svg>
+                </button>
+                <span class="avatar" aria-label="Profile">AR</span>
+              </div>
+            </header>
+
+            <section class="hero-b">
+              <p class="kicker-b">Live · 12 verified homes</p>
+              <h1>Find your room by <span>distance</span>, not by luck.</h1>
+              <p class="lede-b">
+                Every listing shows the real walk to SRM Ramapuram, the full price
+                and who owns it. No broker calls, no vague “near campus”.
+              </p>
+
+              <div class="search-b" role="search">
+                <span class="prompt" aria-hidden="true">&gt;</span>
+                <label for="b-search" class="visually-hidden" style="position: absolute; left: -9999px">
+                  Search homes
+                </label>
+                <input
+                  id="b-search"
+                  type="text"
+                  placeholder='Try "Ramapuram under ₹10k"'
+                />
+                <button class="btn btn-primary" type="button">
+                  Scan
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+
+              <div class="stats-b">
+                <div><strong>0.1 KM</strong><span>Closest walk</span></div>
+                <div><strong>12</strong><span>Verified this week</span></div>
+                <div><strong>6</strong><span>Areas covered</span></div>
+              </div>
+
+              <div class="strip-b" aria-label="Recent property photos">
+                <div class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80"
+                    alt="Living room with warm wood tones and a sofa"
+                  />
+                </div>
+                <div class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+                    alt="Bedroom with a white bed and window light"
+                   
+                  />
+                </div>
+                <div class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80"
+                    alt="Apartment living area with a lamp and armchair"
+                   
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section class="section-b" aria-labelledby="b-listings">
+              <div class="section-head">
+                <div>
+                  <h2 id="b-listings">Near campus, ranked by walk time</h2>
+                  <p>Sorted by distance · Updated today</p>
+                </div>
+                <a class="link-arrow" href="#">
+                  Open map
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+
+              <div class="cards-b">
+                <article class="card card-b">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+                      alt="Bright bedroom in a girls PG"
+                     
+                    />
+                    <span class="dist">1.8 km</span>
+                  </div>
+                  <div class="body">
+                    <span class="tag">PG · Double sharing</span>
+                    <h3>Girls PG with meals and AC</h3>
+                    <p>Mugalivakkam · Walk 22 min</p>
+                    <div class="bottom">
+                      <span class="price">₹7,000 <span>/ mo</span></span>
+                      <div class="chips">
+                        <span class="chip">Food</span>
+                        <span class="chip">AC</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card card-b">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+                      alt="Two-bedroom flat with a sofa and dining table"
+                     
+                    />
+                    <span class="dist">2.3 km</span>
+                  </div>
+                  <div class="body">
+                    <span class="tag">Flat · 2 BHK</span>
+                    <h3>Two-bedroom flat near Porur junction</h3>
+                    <p>Porur · Bus 9 min</p>
+                    <div class="bottom">
+                      <span class="price">₹22,000 <span>/ mo</span></span>
+                      <div class="chips">
+                        <span class="chip">Parking</span>
+                        <span class="chip">AC</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="foundation" aria-label="Design foundation">
+              <div>
+                <h2>Built like a tool</h2>
+                <p>
+                  Near-black green, one signal colour and mono labels. It reads
+                  like a campus map, not a listings brochure.
+                </p>
+                <div class="swatches">
+                  <div class="swatch" style="background: #070a08"><span>BG</span></div>
+                  <div class="swatch" style="background: #0d1310"><span>SURF</span></div>
+                  <div class="swatch" style="background: #c8f751"><span>ACCENT</span></div>
+                  <div class="swatch" style="background: #f0f5e9"><span>TEXT</span></div>
+                  <div class="swatch" style="background: #94a18f"><span>MUTED</span></div>
+                </div>
+                <p class="type-sample">Distance is a feature.</p>
+                <p class="type-meta">SORA / INTER / IBM PLEX MONO · 4–10PX RADII</p>
+              </div>
+
+              <div class="foundation-grid">
+                <div class="foundation-block">
+                  <h3>Actions</h3>
+                  <div class="controls">
+                    <button class="btn btn-primary" type="button">
+                      Scan homes
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </button>
+                    <button class="btn btn-secondary" type="button">Filters</button>
+                  </div>
+                  <div class="controls" style="margin-top: 14px">
+                    <span class="chip chip-accent">0.1 km</span>
+                    <span class="chip">Verified</span>
+                    <span class="chip">Girls</span>
+                  </div>
+                </div>
+
+                <div class="foundation-block">
+                  <h3>Input &amp; data</h3>
+                  <div class="field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+                    <span>Ramapuram, Chennai</span>
+                  </div>
+                  <div class="controls" style="margin-top: 12px">
+                    <span class="type-meta">LAT 13.0337 · LON 80.1794</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="footer">
+              <p>ROOMI / SRM RAMAPURAM · CHENNAI 13.03°N 80.18°E</p>
+              <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section id="dir-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+        <div class="mock mock-c">
+          <div class="wrap">
+            <header class="nav">
+              <a class="brand" href="#" aria-label="Roomi home">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-arch" /></svg>
+                roomi
+              </a>
+              <nav class="nav-links" aria-label="Main">
+                <a href="#">Explore</a>
+                <a href="#">Roommates</a>
+                <a href="#">For owners</a>
+              </nav>
+              <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+                </button>
+                <button class="icon-btn" aria-label="Notifications">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell" /></svg>
+                </button>
+                <span class="avatar" aria-label="Profile">AR</span>
+              </div>
+            </header>
+
+            <section class="hero-c">
+              <div>
+                <p class="eyebrow-c">For students, by neighbours · Chennai</p>
+                <h1>A room that feels like <em>yours.</em></h1>
+                <p class="lede-c">
+                  Real homes around SRM Ramapuram, introduced by the people who
+                  actually own them. Honest photos, honest prices, no pressure.
+                </p>
+                <div class="rule-c"></div>
+                <p class="note-c">
+                  <strong>Most owners reply within 2 hours.</strong>
+                  No broker in the middle.
+                </p>
+              </div>
+
+              <figure class="hero-figure">
+                <div class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1400&q=80"
+                    alt="Warm living room with a reading chair, lamp and plants"
+                  />
+                </div>
+                <figcaption class="caption">
+                  <span>Bharathi Salai · Ramapuram</span>
+                  <span>₹12,000 / month</span>
+                </figcaption>
+                <div class="quote-c">
+                  <p>“I could walk to class in four minutes.”</p>
+                  <span>Priya · 3rd year, SRM Ramapuram</span>
+                </div>
+              </figure>
+            </section>
+
+            <section class="section-c" aria-labelledby="c-listings">
+              <div class="section-head">
+                <div>
+                  <h2 id="c-listings">Rooms with a little more soul</h2>
+                  <p>Two homes we would send a friend to.</p>
+                </div>
+                <a class="link-arrow" href="#">
+                  All homes
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </div>
+
+              <div class="cards-c">
+                <article class="card card-c">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80"
+                      alt="Quiet bedroom with a bed, desk and soft morning light"
+                     
+                    />
+                    <div class="badges">
+                      <span class="badge">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" /></svg>
+                        Verified
+                      </span>
+                      <span class="badge">Girls</span>
+                    </div>
+                  </div>
+                  <div class="body">
+                    <span class="kicker">PG · Single room</span>
+                    <h3>The quiet room on Bharathi Salai</h3>
+                    <p>
+                      A private room in a small, warden-run PG. Meals included,
+                      study desk by the window, four minutes from the campus gate.
+                    </p>
+                    <div class="bottom">
+                      <span class="price-c">₹8,500 <span>/ mo</span></span>
+                      <div class="card-chips" style="margin-top: 0">
+                        <span class="chip">Food</span>
+                        <span class="chip">CCTV</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="card card-c">
+                  <div class="photo">
+                    <img
+                      src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
+                      alt="Shared living room with a sofa, plants and warm lighting"
+                     
+                    />
+                    <div class="badges">
+                      <span class="badge">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check" /></svg>
+                        Verified
+                      </span>
+                      <span class="badge">Mixed</span>
+                    </div>
+                  </div>
+                  <div class="body">
+                    <span class="kicker">Room · Shared house</span>
+                    <h3>Sunlight, plants and a study corner</h3>
+                    <p>
+                      One room in a three-bedroom house shared with two final-year
+                      students. A real kitchen, a balcony and a landlord next door.
+                    </p>
+                    <div class="bottom">
+                      <span class="price-c">₹12,000 <span>/ mo</span></span>
+                      <div class="card-chips" style="margin-top: 0">
+                        <span class="chip">Wi-Fi</span>
+                        <span class="chip">Balcony</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="foundation" aria-label="Design foundation">
+              <div>
+                <h2>A warm foundation</h2>
+                <p>
+                  Espresso ink, terracotta and a serif voice. It feels like a
+                  neighbour recommending a room, not a startup selling one.
+                </p>
+                <div class="swatches">
+                  <div class="swatch" style="background: #17100d"><span>BG</span></div>
+                  <div class="swatch" style="background: #211712"><span>SURF</span></div>
+                  <div class="swatch" style="background: #e87557"><span>ACCENT</span></div>
+                  <div class="swatch" style="background: #f7ede2"><span>TEXT</span></div>
+                  <div class="swatch" style="background: #c2ab9c"><span>MUTED</span></div>
+                </div>
+                <p class="type-sample">Come home to Chennai.</p>
+                <p class="type-meta">FRAUNCES / INTER · WARM INK · PILL RADII</p>
+              </div>
+
+              <div class="foundation-grid">
+                <div class="foundation-block">
+                  <h3>Actions</h3>
+                  <div class="controls">
+                    <button class="btn btn-primary" type="button">
+                      Find a home
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </button>
+                    <button class="btn btn-secondary" type="button">Meet owners</button>
+                  </div>
+                  <div class="controls" style="margin-top: 14px">
+                    <span class="chip chip-accent">Verified</span>
+                    <span class="chip">Girls</span>
+                    <span class="chip">Food included</span>
+                  </div>
+                </div>
+
+                <div class="foundation-block">
+                  <h3>Input &amp; note</h3>
+                  <div class="field">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+                    <span>Where are you studying?</span>
+                  </div>
+                  <p style="margin-top: 12px; font-size: 11px">
+                    We only show homes within a 30-minute walk or bus ride.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <footer class="footer">
+              <p>roomi · A quieter way to find a room near campus.</p>
+              <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const blurbs = {
+        a: 'Warm and trustworthy. The safest all-round option.',
+        b: 'Sharp, youthful and data-led. The boldest option.',
+        c: 'Human and editorial. The warmest option.',
+      };
+      const blurb = document.getElementById('dir-blurb');
+
+      function select(dir, focus) {
+        tabs.forEach((tab) => {
+          const on = tab.dataset.dir === dir;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById('dir-' + tab.dataset.dir);
+          if (panel) panel.hidden = !on;
+          if (on && focus) tab.focus();
+        });
+        if (blurb) blurb.textContent = blurbs[dir];
+        try {
+          history.replaceState(null, '', '#' + dir);
+        } catch {}
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => select(tab.dataset.dir, false));
+      });
+
+      const tablist = document.querySelector('[role="tablist"]');
+      if (tablist) {
+        tablist.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const current = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+          let next = current;
+          if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          select(tabs[next].dataset.dir, true);
+        });
+      }
+
+      const initial = location.hash.slice(1);
+      select(['a', 'b', 'c'].includes(initial) ? initial : 'a', false);
+    </script>
+  </body>
+</html>

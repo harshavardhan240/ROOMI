@@ -18,6 +18,15 @@ export const COLLEGE_YEARS = [
   'Graduate',
 ] as const
 
+export const REPORT_REASON_VALUES = [
+  'fake_listing',
+  'wrong_price',
+  'already_rented',
+  'rude_owner',
+  'scam',
+  'other',
+] as const satisfies readonly ReportReason[]
+
 export const REPORT_REASONS: ReadonlyArray<{ value: ReportReason; label: string }> = [
   { value: 'fake_listing', label: 'Looks fake or misleading' },
   { value: 'wrong_price', label: 'Rent or deposit is wrong' },

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { COLLEGE_YEARS } from '../constants/profile'
 import { indianPhoneSchema } from './phone'
 
 export const fullNameSchema = z
@@ -47,6 +48,21 @@ export const forgotPasswordSchema = z.object({
   email: emailSchema,
 })
 
+/**
+ * Security code emailed for a password change. Supabase sends a numeric OTP
+ * (8 digits on the current project); spaces and dashes are ignored so users
+ * can paste it in any common format.
+ */
+export const verifyResetCodeSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .transform((value) => value.replace(/[\s-]/g, ''))
+    .refine((value) => /^\d{6,10}$/.test(value), {
+      message: 'Enter the code from your email (numbers only).',
+    }),
+})
+
 export const resetPasswordSchema = z
   .object({
     password: passwordSchema,
@@ -57,22 +73,71 @@ export const resetPasswordSchema = z
     path: ['confirmPassword'],
   })
 
+/**
+ * Signed-in password change from the profile page. `currentPassword` is
+ * required only for accounts that already have an email/password identity;
+ * the server checks it before accepting the change.
+ */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().max(72, 'Password is too long.').optional().default(''),
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, 'Confirm your new password.'),
+  })
+  .refine((values) => values.password === values.confirmPassword, {
+    message: 'Passwords do not match.',
+    path: ['confirmPassword'],
+  })
+  .refine(
+    (values) => !values.currentPassword || values.password !== values.currentPassword,
+    {
+      message: 'Choose a password you have not used here before.',
+      path: ['password'],
+    },
+  )
+
+export const deleteAccountSchema = z.object({
+  confirmation: z.literal('DELETE', {
+    error: 'Type DELETE in capitals to confirm account deletion.',
+  }),
+})
+
 export const onboardingStudentSchema = z.object({
   fullName: fullNameSchema,
   phone: indianPhoneSchema,
   collegeId: z.string().uuid('Choose a college.'),
-  collegeYear: z.string().trim().min(1, 'Choose your year.').max(40),
+  collegeYear: z.enum(COLLEGE_YEARS, {
+    error: 'Choose your year.',
+  }),
   branch: z.string().trim().min(2, 'Enter your branch.').max(80, 'Branch name is too long.'),
 })
 
 export const onboardingOwnerSchema = z.object({
   fullName: fullNameSchema,
   phone: indianPhoneSchema,
+  businessName: z
+    .string()
+    .trim()
+    .min(2, 'Enter your PG or business name.')
+    .max(160, 'Business name is too long.'),
+  propertyArea: z
+    .string()
+    .trim()
+    .min(2, 'Enter the area where your property is.')
+    .max(120, 'Area name is too long.'),
+  propertyCount: z.coerce
+    .number({ error: 'Enter how many rooms or properties you manage.' })
+    .int('Use a whole number.')
+    .min(1, 'Enter at least 1.')
+    .max(500, 'Enter 500 or fewer.'),
 })
 
 export type SignupInput = z.infer<typeof signupSchema>
 export type LoginInput = z.infer<typeof loginSchema>
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>
+export type VerifyResetCodeInput = z.infer<typeof verifyResetCodeSchema>
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
+export type DeleteAccountInput = z.infer<typeof deleteAccountSchema>
 export type OnboardingStudentInput = z.infer<typeof onboardingStudentSchema>
 export type OnboardingOwnerInput = z.infer<typeof onboardingOwnerSchema>

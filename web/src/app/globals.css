@@ -5,59 +5,50 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-soft);
+  --color-dawn: var(--dawn);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-ring: var(--ring);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-space-grotesk);
-  --radius-card: 1.5rem;
+  --font-display: var(--font-fraunces);
+  --radius-card: 1rem;
 }
 
 /*
- * Colour tokens live here and nowhere else. Part 3 expands this into the full
- * light/dark design system after docs/DESIGN.md is written.
+ * Roomi — Terracotta Editorial (interim direction; final design details come
+ * later). Deep espresso ink, warm terracotta accents and a Fraunces serif
+ * voice. Tokens are documented in docs/DESIGN.md — change them here, nowhere
+ * else.
  */
 :root {
   color-scheme: dark;
 
-  --background: #0b0f0d;
-  --surface: #121814;
-  --surface-raised: #18211b;
-  --border: #2a352d;
-  --foreground: #f3f0e7;
-  --muted: #a0ab9f;
-  --accent: #e9b44c;
-  --accent-foreground: #1b1509;
-  --success: #79c58f;
-  --warning: #e2a44c;
-  --danger: #e27668;
-  --ring: #f0c66e;
-  --glow: rgb(233 180 76 / 16%);
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-
-    --background: #f8f6ef;
-    --surface: #ffffff;
-    --surface-raised: #f1ede2;
-    --border: #ded8c9;
-    --foreground: #1a1f1b;
-    --muted: #5b675e;
-    --accent: #9a6208;
-    --accent-foreground: #fff9ed;
-    --success: #2f7d4a;
-    --warning: #8a5a08;
-    --danger: #b33a2c;
-    --ring: #8a5604;
-    --glow: rgb(154 98 8 / 12%);
-  }
+  --background: #17100d;
+  --surface: #211712;
+  --surface-raised: #2a1d17;
+  --border: rgb(247 237 226 / 12%);
+  --border-strong: rgb(247 237 226 / 26%);
+  --foreground: #f7ede2;
+  --muted: #c2ab9c;
+  --accent: #e87557;
+  --accent-foreground: #1d0d07;
+  --accent-ink: #1d0d07;
+  --accent-soft: #f0a58f;
+  --dawn: #f28a6d;
+  --success: #8fe0b4;
+  --warning: #f4c07a;
+  --danger: #ff9c8c;
+  --ring: #f28a6d;
+  --glow: rgb(232 117 87 / 22%);
 }
 
 @layer base {
@@ -67,9 +58,12 @@
 
   body {
     background-color: var(--background);
+    background-image: radial-gradient(circle at 18% 0%, rgb(232 117 87 / 9%), transparent 36rem);
+    background-repeat: no-repeat;
     color: var(--foreground);
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -80,6 +74,117 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
+  }
+}
+
+@keyframes roomi-twinkle {
+  0%,
+  100% {
+    opacity: var(--twinkle-min, 0.2);
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: var(--twinkle-max, 1);
+    transform: scale(1);
+  }
+}
+
+@keyframes roomi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes roomi-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0);
+  }
+}
+
+@keyframes roomi-cue {
+  0% {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(170%);
+    opacity: 0;
+  }
+}
+
+@keyframes roomi-zzz {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(26px, -72px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes roomi-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.6);
+  }
+}
+
+@layer utilities {
+  .animate-twinkle {
+    animation: roomi-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+  }
+
+  .animate-float-slow {
+    animation: roomi-float 8s ease-in-out infinite;
+  }
+
+  .animate-drift {
+    animation: roomi-drift var(--drift-duration, 16s) ease-in-out infinite;
+    animation-delay: var(--drift-delay, 0s);
+  }
+
+  .animate-cue {
+    animation: roomi-cue 2.2s ease-in-out infinite;
+  }
+
+  .animate-zzz {
+    animation: roomi-zzz var(--zzz-duration, 3.6s) ease-out infinite;
+    animation-delay: var(--zzz-delay, 0s);
+  }
+
+  .animate-soft-pulse {
+    animation: roomi-pulse 2.6s ease-in-out infinite;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
   }
 }
 

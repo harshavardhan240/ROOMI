@@ -28,8 +28,8 @@ export default function GlobalError({
           display: 'grid',
           placeItems: 'center',
           padding: '24px',
-          background: '#0b0f0d',
-          color: '#f3f0e7',
+          background: '#17100d',
+          color: '#f7ede2',
           fontFamily: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
         }}
       >
@@ -39,9 +39,9 @@ export default function GlobalError({
               margin: 0,
               fontSize: '12px',
               fontWeight: 600,
-              letterSpacing: '0.2em',
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#e27668',
+              color: '#e87557',
             }}
           >
             Roomi
@@ -49,7 +49,7 @@ export default function GlobalError({
           <h1 style={{ margin: '16px 0 0', fontSize: '36px', lineHeight: 1.1 }}>
             Something went wrong.
           </h1>
-          <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: 1.6, color: '#a0ab9f' }}>
+          <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: 1.6, color: '#c2ab9c' }}>
             The app could not start this page. Please try again.
           </p>
           <button
@@ -61,8 +61,8 @@ export default function GlobalError({
               border: 0,
               borderRadius: '999px',
               padding: '12px 24px',
-              background: '#e9b44c',
-              color: '#1b1509',
+              background: '#e87557',
+              color: '#1d0d07',
               fontSize: '14px',
               fontWeight: 600,
               cursor: 'pointer',

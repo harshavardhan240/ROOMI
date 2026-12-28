@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@roomi/shared'],
+  experimental: {
+    authInterrupts: true,
+  },
   images: {
     remotePatterns: imageRemotePatterns,
   },

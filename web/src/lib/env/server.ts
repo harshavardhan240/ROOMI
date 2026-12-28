@@ -18,6 +18,7 @@ const serverEnvSchema = z.object({
   upstashRedisRestToken: z.string(),
   sentryAuthToken: z.string(),
   cronSecret: z.string(),
+  turnstileSecretKey: z.string(),
 })
 
 const rawServerEnv = {
@@ -31,6 +32,7 @@ const rawServerEnv = {
   upstashRedisRestToken: process.env.UPSTASH_REDIS_REST_TOKEN?.trim() ?? '',
   sentryAuthToken: process.env.SENTRY_AUTH_TOKEN?.trim() ?? '',
   cronSecret: process.env.CRON_SECRET?.trim() ?? '',
+  turnstileSecretKey: process.env.TURNSTILE_SECRET_KEY?.trim() ?? '',
 }
 
 const parsedServerEnv = serverEnvSchema.safeParse(rawServerEnv)

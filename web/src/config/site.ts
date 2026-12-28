@@ -3,7 +3,7 @@ import { publicEnv } from '@/lib/env'
 export const siteConfig = {
   name: 'Roomi',
   shortName: 'Roomi',
-  tagline: 'Find a room before your semester starts.',
+  tagline: 'Find your room. Live your dream.',
   description:
     'Student housing around SRM Ramapuram and Chennai — verified PGs, rooms and flats with real photos, clear prices and direct owner contact.',
   url: publicEnv.siteUrl,

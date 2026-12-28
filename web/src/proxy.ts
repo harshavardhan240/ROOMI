@@ -4,8 +4,8 @@ import { updateSession } from '@/lib/supabase/middleware'
 
 /**
  * Next.js 16 calls the network-boundary file `proxy.ts` (it replaced
- * `middleware.ts` in Next 16). It refreshes the Supabase session on every
- * request; route protection is added in Part 4.
+ * `middleware.ts` in Next 16). It refreshes the Supabase session, protects
+ * authenticated routes and enforces role gates on every matched request.
  */
 export async function proxy(request: NextRequest) {
   return updateSession(request)

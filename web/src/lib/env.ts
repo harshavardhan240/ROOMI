@@ -15,6 +15,7 @@ const publicEnvSchema = z.object({
   googleMapsApiKey: z.string(),
   sentryDsn: z.union([z.string().url(), z.literal('')]),
   analyticsEnabled: z.boolean(),
+  turnstileSiteKey: z.string(),
 })
 
 const rawPublicEnv = {
@@ -24,6 +25,7 @@ const rawPublicEnv = {
   googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() ?? '',
   sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN?.trim() ?? '',
   analyticsEnabled: process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true',
+  turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '',
 }
 
 const parsedPublicEnv = publicEnvSchema.safeParse(rawPublicEnv)
@@ -46,3 +48,6 @@ export const hasSupabaseEnv = Boolean(publicEnv.supabaseUrl && publicEnv.supabas
 
 /** True when the public key for the lazy-loaded map exists. */
 export const hasMapsEnv = Boolean(publicEnv.googleMapsApiKey)
+
+/** True when the public Turnstile site key exists; CAPTCHA widgets render only then. */
+export const hasTurnstileEnv = Boolean(publicEnv.turnstileSiteKey)
